@@ -1,0 +1,46 @@
+name: Build OverlayX
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: macos-latest
+    
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Set up Xcode
+      uses: maxim-lobanov/setup-xcode@v1
+      with:
+        xcode-version: latest-stable
+        
+    - name: Build
+      run: |
+        xcodebuild clean build -scheme OverlayX -configuration Release
+        
+    - name: Create DMG
+      if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+      run: |
+        # Create a DMG for distribution
+        mkdir -p build/Release
+        create-dmg \
+          --volname "OverlayX" \
+          --window-pos 200 120 \
+          --window-size 800 400 \
+          --icon-size 100 \
+          --icon "OverlayX.app" 200 190 \
+          --hide-extension "OverlayX.app" \
+          --app-drop-link 600 185 \
+          "build/OverlayX.dmg" \
+          "build/Release/OverlayX.app"
+          
+    - name: Upload Artifact
+      if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+      uses: actions/upload-artifact@v3
+      with:
+        name: OverlayX
+        path: build/OverlayX.dmg 
