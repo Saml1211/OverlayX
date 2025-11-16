@@ -2,8 +2,6 @@ import Cocoa
 
 class StatusBarController {
     private var statusItem: NSStatusItem
-    private var overlayEnabled = true
-    private var highContrastMode = false
     weak var appDelegate: AppDelegate?
     
     init() {
@@ -22,7 +20,7 @@ class StatusBarController {
         menu.addItem(NSMenuItem(title: "Toggle Overlay (⌘⇧X)", action: #selector(toggleOverlay(_:)), keyEquivalent: "X"))
         menu.addItem(NSMenuItem(title: "High Contrast Mode (⌘⇧H)", action: #selector(toggleHighContrast(_:)), keyEquivalent: "H"))
         menu.addItem(NSMenuItem.separator())
-        menu.addItem(NSMenuItem(title: "Preferences...", action: #selector(openPreferences(_:)), keyEquivalent: ","))
+        menu.addItem(NSMenuItem(title: "About OverlayX...", action: #selector(openPreferences(_:)), keyEquivalent: ","))
         menu.addItem(NSMenuItem(title: "Help", action: #selector(openHelp(_:)), keyEquivalent: "?"))
         menu.addItem(NSMenuItem.separator())
         menu.addItem(NSMenuItem(title: "Quit OverlayX", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"))
@@ -39,15 +37,17 @@ class StatusBarController {
     }
     
     @objc private func toggleOverlay(_ sender: NSMenuItem) {
-        overlayEnabled.toggle()
-        appDelegate?.toggleOverlay(enabled: overlayEnabled)
-        sender.state = overlayEnabled ? .on : .off
+        guard let appDelegate = appDelegate else { return }
+        let newState = !appDelegate.overlayEnabled
+        appDelegate.toggleOverlay(enabled: newState)
+        sender.state = newState ? .on : .off
     }
-    
+
     @objc private func toggleHighContrast(_ sender: NSMenuItem) {
-        highContrastMode.toggle()
-        appDelegate?.toggleHighContrast(enabled: highContrastMode)
-        sender.state = highContrastMode ? .on : .off
+        guard let appDelegate = appDelegate else { return }
+        let newState = !appDelegate.highContrastEnabled
+        appDelegate.toggleHighContrast(enabled: newState)
+        sender.state = newState ? .on : .off
     }
     
     @objc private func openPreferences(_ sender: Any?) {
@@ -55,7 +55,7 @@ class StatusBarController {
     }
     
     @objc private func openHelp(_ sender: Any?) {
-        if let url = URL(string: "https://github.com/yourusername/overlayx#usage") {
+        if let url = URL(string: "https://github.com/Saml1211/overlayx#usage") {
             NSWorkspace.shared.open(url)
         }
     }

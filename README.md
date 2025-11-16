@@ -9,7 +9,7 @@ OverlayX is a lightweight macOS utility that displays a persistent red crosshair
 - Perfect for accessibility and visual alignment
 - High-contrast mode for better visibility
 - Multi-monitor support with per-display DPI scaling
-- Customizable keyboard shortcuts
+- Keyboard shortcuts for quick access
 - Menu bar controls for quick access
 
 ## System Requirements
@@ -18,7 +18,6 @@ OverlayX is a lightweight macOS utility that displays a persistent red crosshair
 - Minimal system resources (< 1% CPU, ~20MB RAM)
 - Required Permissions:
   - Accessibility (System Settings → Privacy & Security → Accessibility)
-  - Input Monitoring (System Settings → Privacy & Security → Input Monitoring)
 
 ## Installation
 
@@ -28,29 +27,28 @@ brew install --cask overlayx
 ```
 
 ### Manual Installation
-1. Download the latest release from the [Releases](https://github.com/yourusername/overlayx/releases) page
+1. Download the latest release from the [Releases](https://github.com/Saml1211/overlayx/releases) page
 2. Move OverlayX.app to your Applications folder
 3. First launch: Right-click and select "Open" to bypass Gatekeeper
 
 ### Building from Source
-1. Open `OverlayX.xcodeproj` in Xcode
-2. Build and run the project (⌘R)
-3. Xcode 13.0 or later required for development
+1. See [BUILD.md](BUILD.md) for detailed build instructions
+2. Requires Xcode 13.0 or later
+3. Quick start: Create new Xcode project and add source files
 
 ## Usage
 
 ### Basic Controls
 - Start: Launch OverlayX.app
 - Quit: Click menu bar icon → Quit, or press ⌘Q while the app is focused
-- Toggle Overlay: ⌘⇧X (customizable in Preferences)
+- Toggle Overlay: ⌘⇧X
 - Toggle High Contrast: ⌘⇧H
-- Reset Position: ⌘⇧R
 
 ### Menu Bar Controls
 - Click the crosshair icon in the menu bar for quick access to:
   - Toggle Overlay
   - High Contrast Mode
-  - Preferences
+  - About OverlayX
   - Help
   - Quit
 
@@ -72,14 +70,12 @@ brew install --cask overlayx
 - If experiencing lag:
   - Check system resource usage in Activity Monitor
   - Disable high-contrast mode
-  - Reduce refresh rate in Preferences
   - Ensure latest version is installed
 
 ### Multiple Displays
 - If overlay position is incorrect:
-  - Open Preferences → Display
-  - Click "Recalibrate Displays"
-  - Or use ⌘⇧R to reset position
+  - Disconnect and reconnect displays to trigger recalibration
+  - Restart OverlayX
 
 ### Known Issues
 - May require re-enabling permissions after macOS updates
